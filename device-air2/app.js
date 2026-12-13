@@ -61,6 +61,21 @@ function air2RhythmPlan(s) {
 
 function air2ProgramTimeline(s) {
   const {sequence, durations, index: activeIndex} = air2RhythmPlan(s);
+  if (s.selectedProgram) {
+    const total = Math.round(durations.reduce((a, b) => a + b, 0));
+    const standard = sequence.join(',') === 'stimulation,expression,stimulation,expression' &&
+      durations.every((duration, i) => Math.abs(duration / total - [0.1, 0.4, 0.1, 0.4][i]) < 0.001);
+    // The supplied Figma artwork is exact for the default four-phase rhythm.
+    // Personal rhythms retain their own phase lengths and modes.
+    const phases = standard ? '<img class="ri-phase-art" src="./assets/rhythm-scrub-phases.svg" alt="">' :
+      sequence.map((mode, i) => `<i class="ri-phase is-${['stimulation','expression','mixed','rest'].includes(mode) ? mode : 'rest'}" style="flex:${durations[i]}"></i>`).join('');
+    return `<div class="ri-scrub" role="slider" tabindex="${s.running ? 0 : -1}" aria-label="Rhythm progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${air2ProgramPosition(s)}" aria-disabled="${!s.running}">
+      <div class="ri-elapsed"><b>${time(air2ProgramPosition(s))}</b><span>/ ${time(total)}</span></div>
+      <div class="ri-timeline" aria-hidden="true"><div class="ri-upcoming">${phases}</div><div class="ri-played">${phases}</div></div>
+      <i class="ri-origin" aria-hidden="true"></i><span class="ri-thumb" aria-hidden="true"><i></i></span>
+      <output class="ri-readout" aria-hidden="true"><b></b><i></i><span></span></output>
+    </div>`;
+  }
   const segments = sequence.map((mode, index) => {
     const phase = ['stimulation','expression','mixed','rest'].includes(mode) ? mode : 'rest';
     const current = index === activeIndex ? ' is-current' : '';
@@ -69,14 +84,16 @@ function air2ProgramTimeline(s) {
   return `<div class="r49-boost__program" role="img" aria-label="Program timeline, phase ${activeIndex + 1} of ${sequence.length}">${segments}</div>`;
 }
 
-function air2ProgramClock(s) {
+function air2ProgramPosition(s) {
   const {durations, index} = air2RhythmPlan(s);
+  const inStage = s.running ? Math.max(0, (Number(s.timer) || 0) - (Number(s.rhythmStageStartedAt) || 0)) : 0;
+  return Math.round(durations.slice(0, index).reduce((a,b) => a+b, 0) + Math.min(durations[index], inStage));
+}
+
+function air2ProgramClock(s) {
+  const {durations} = air2RhythmPlan(s);
   if (!s.running) return time(Math.round(durations.reduce((a,b) => a+b, 0)));
-  const elapsed = Math.max(0, Number(s.timer) || 0);
-  const inStage = Math.max(0, elapsed - (Number(s.rhythmStageStartedAt) || 0));
-  const remaining = Math.max(0, durations[index] - inStage) +
-    durations.slice(index + 1).reduce((a,b) => a+b, 0);
-  return time(elapsed) + ' / ' + time(Math.round(elapsed + remaining));
+  return time(air2ProgramPosition(s)) + ' / ' + time(Math.round(durations.reduce((a,b) => a+b, 0)));
 }
 
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
