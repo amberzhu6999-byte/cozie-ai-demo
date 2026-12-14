@@ -1,0 +1,1302 @@
+[
+  {
+    "path": "assets/air1-after-pump-diagram-1.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-after-pump-diagram-2.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-after-pump-diagram-3.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-after-pump-diagram-4.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-after-pump-diagram-5.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-after-pump-diagram-6.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-after-pump-rabbits.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-01.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-02.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-03.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-04.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-05.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-06.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-07.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-08.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-09.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-10.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-11.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-12.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-13.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-14.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-15.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-16.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-diagram-17.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-before-pump-rabbits.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-comfort-ack.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-comfort-ask.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-comfort-better.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-comfort-relief.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-first-pump-guide.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-first-pump-saved.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-notice-finish.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-notice-valve.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-pain-followup.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-pain-question.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-pairing-paired-rabbit.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-pairing-pump.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-pairing-ready-rabbit.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-welcome-glow.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/air1-welcome-rabbits.webp",
+    "prefix": "data:image/webp;base64,"
+  },
+  {
+    "path": "assets/alert.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/all-skills-back.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/all-skills-blur.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/all-skills-diaper.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/all-skills-feeding.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/all-skills-lactation.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/all-skills-pumping.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/all-skills-reminder.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/all-skills-trends.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/avatar.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/award.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/calendar.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/checkbox.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/chevron-right.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/chevrons.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/close-ui.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/close.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/community-active.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/community.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/copy.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/cozie-skill-menu.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/device-active.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/device.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/dislike.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/download.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/home.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/lactation.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/like.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/log.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/mascot-neutral.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/mascot.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/me-active.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/me.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/media-home.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/menu.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/mic.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/new-chat.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/personalized.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/plan-stars.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/plus.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/preview-next.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/preview-prev.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/pumping.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/quick-feature-guide.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/quick-getting-started.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/quick-start-guide.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/reply-mascot.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/retry.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/sample-photo.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/skill-stars.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/sleep-intro.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/sleep-stars.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/sleep.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/stars.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/timer.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/trash.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/users.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/volume.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/wave.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/0075311b6d29a4f630c6eff0.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/009d9d6d55ff56c4ace3213e.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/00eefda54df6047eabe37a09.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/03666ef01615ef62cbcb54d3.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/0416301e12390e6a53ddc046.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/05ef3446e88a429de83af9d5.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/0f3a66d089483f8114c7cd82.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/112e12312ad0d5b8a477b354.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/12ad22d866291a41e7d7c22a.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/138c42ea7a3510be67edadc4.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/1421e23397aaa053d1c67b2b.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/149a74dacb20d6479fde5cfc.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/v1/15d283c78e561b8925a53a38.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/16d2a54a645d06726d2da800.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/16f32b65d1a4855c4aa4896a.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/188d35b7c4e0e608b30b113a.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/18a6ed1f09e904294b8aa443.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/v1/1b6ee61ca2c6eb6e0d965227.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/1be592ba7917fbc2d6b9d0d9.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/1cf94928d7cdb8f769e337f4.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/1e8c12b785498910cc215fb3.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/1fc20f440d489fba6b002fd8.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/1febb892f16a9a5d11103920.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/2038bcbaa25a1aacc692f17b.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/214dd7535e36d4512bb935f9.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/21c907ccecc21f407d610102.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/22f2567d2d4955f6f54bf3ea.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/27198f542409fc91d0f857b4.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/27399f44b3cd920950ed41ad.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/28260bc82b980c3697526d5f.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/282a4be75f0301612fcd96ad.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/28a28c86c023354e138fc040.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/28b843fc4e7ef97cac292723.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/293c9316ab830d4ce1a0b439.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/29e8f10a1c13a4a5eadf9a93.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/2a2191770bf2f9e33b85885c.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/2b4f8092068f8d7158ab6ef2.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/2ee0382c65970755ccb4d406.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/2f7380baad8add385b3c4154.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/303549b868de38694c8092f5.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/33b675a77e1e0c5d144cd637.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/34be74c32d27e69bfaaa60c6.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/3504f1c7cd583e7fb745b71a.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/35426132ed0081ab64e5c645.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/370661c05e6ef8ad5b370af8.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/372db1c626e5eb53c55a30a4.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/3810c84229f5571fdb541502.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/3a4b7cdbf58b5f5a06e5a6c0.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/3b258f82c54531436021da9c.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/3b99a72bfed08a03dab491fa.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/3beab201ae7516313675abbd.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/3f5a36df3a6cc972ddf24fea.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/462671a3c3b5da57dc8e4d9b.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/47e8935c506dcbfe8a991081.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/49750f50c71ebbb15110b38a.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/49eaed1521459b14f21a14ba.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/4ad5332f27e04b6621e7d508.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/4d21a06772c2a5171bf23cdf.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/4d3637466590b9cc7aa78426.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/4ee5ed07201fe35310576849.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/504bae2dc8a70643faaf8c58.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/51e7c0a3348814615f983ffa.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/53e0dc869ccfacff7d4c7ae1.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/5502a801dd58d1daa7e867ef.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/559c946fe9df745d9773b458.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/56fcee9b1509d42eb4609e3f.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/58a7cedeb16708d01ff0055a.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/5d6e355d32786f77202760b1.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/5dc07cb8aa3151c82392968a.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/5f06e57bdad721df593610ee.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/6099c589248c1cddeb26951d.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/651f059acaea4cb5ad101e3a.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/67dcc0ad840fe22445c50d5a.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/67fadfa6deedd613cc2d22e5.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/69633d4c2a2b5ede20bebc44.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/6fee404c446d3b084ab6df02.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/71bbba14099b8377392caa16.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/727d24fe3cad2eb899ee8b22.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/745c6813e0a8cb3a3da611c8.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/77417ddc54d7da997253789c.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/79fc1f8d6f6c08afb9784ac2.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/7e6c0d2fb037eed2f1b702f8.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/7f3f964a87781d2f9596bd32.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/80a94b44bef1419571829b93.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/81629c95a8a3d1693c9caee7.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/8399a62d5bba36dacea02cc5.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/848b915f7c45f4cc6af74eea.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/863710442acb0c4e357aeb99.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/8cb1612e6afc30344945b161.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/8e99f3c102981aa7022d742e.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/v1/8f2cced24b50f3d024d94471.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/8f2d6af2960622065bfa4247.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/8f70356022ee6e4eb0676d29.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/8fbde58d7270ddd9c940864d.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/930a55684f7b0a307bfe718f.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/9521d07510197bb988997e75.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/96050e6d636859c5bebe4119.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/968a8b5a24aa38e01f6798d0.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/968bb58d78b95c31c06a6d8f.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/970ab8e92edb974d95d01b8f.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/973b9021dc204deb1917a275.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/97780ac8d07383ca894871bf.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/98cd60765ad51456bdabc722.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/9969ad0be675c896c1f7bf89.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/999f0a27e43ecbebc2c21ee6.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/9bd6ed79527b1af027730e30.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/9c22c950565b0e936d6c5703.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/9d6bbe94826b1b0f082d671d.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/a080f817564ca82cb45fa07c.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/a1024fbe342ca4a636c6af5c.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/a17a2f866ba0031fc65ab8a9.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/a2290b4121e282ceabb4a47c.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/a2baf12235cba27a9a02b5f0.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/a30f1aaed9e55fe81aec117e.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/a3b61559d3ed4714693a5550.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/a5dcaef4407df50f96094e6d.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/a64f973c9a62e32083e92122.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/a89d96cdf6edc5dcef916db8.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/a9a911561495542442273031.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/abe5387bf2c6ae8476d8e606.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/acd0adc1c7c0b3efe49b44d6.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/addf199cda8c6885c8cf18eb.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/b0369d18b0b2ed0d65b57a67.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/b15125eff71d2fde4260a8ea.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/b1eebb9787eb8c55df6c0e6d.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/b3229dedf25953d7fde52666.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/v1/b4470c8a87a30af92d3a2406.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/b810f052d7d720d7d1bc23f2.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/baf8f0434a30cd1ee5bf763c.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/bb6428d396c91ac420496ac1.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/c167dd312d066abbc64c00e1.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/c1699676719c83c3b4614334.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/c21c8bef889fca7eeaea5097.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/c22115eb9c371ec75da02ec1.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/c28b2bc93276ff3eac8bddc4.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/c30a5aa898f8dc55f5f28be0.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/c6cb0aa194a16991f67d435c.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/c8487c8b41d543eb32ca8be3.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/c88e6765d023156415d2cf4d.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/caefe5e20598616088930e0e.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/cc9dee66b38451aea9527b7b.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/cdfdd0f9dbb111cb703256e4.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/chat-motion-click.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/chat-motion-copy.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/chat-motion-dislike.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/chat-motion-dot-1.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/chat-motion-dot-2.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/chat-motion-dot-3.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/chat-motion-like.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/chat-motion-retry.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/d059d4650144c6e90b7a87d7.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/d0659a2030123ffff9b07171.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/d1db7fea9edf692ee6cf9592.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/d3f3f1b48149ba956005604e.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/d7d00ebc150201c7469db70a.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/dc074fedef7a4258107a07f6.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/dce58b25be574fd92be2dabd.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/dda5d7a072e959a64325f528.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/dde774182de99dfd4a637713.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/de1198f00ba887edf9ddeded.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/e32043fed582a635804a52f6.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/e42083b1bc2ef79f0e4370a1.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/e51979c0354a1747cd6bc1a0.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/e61b74e85d8f848d36c15324.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/e7bf228bc87511c06649781c.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/ea092c7f6984850b03af3a55.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/ea6c0c956f5e17f52772a315.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/ed43bda83e2aa70a333ec418.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/ed98ebd81e72f9017e9a0462.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/eeb29466c3d651e9d9b64a04.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/ef800646fd3931d0a3ca87ab.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/f0b8ac75990a3627604827ed.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/f28621fba32da79fd6f0c04b.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/f2efb96ea58b7fd23803ec47.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/f3dd8396b9d5b0f41a94c5de.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/f3e88344a55982e852035c79.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/f66fd4f765c939a7ee2367eb.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/f6c5a7b9d7fc46710f3637e1.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/f814e3536c71be59ff204eb8.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/f8e1d1e9a26fc720e011bb2f.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/fa59ce99dae1c82de5541cd5.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/fcec1c14dcc2600e620a8f14.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/fdbe17ad4e86c550f53fdee5.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/ff16bfe89bec9f8d709d5700.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-blur.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-checkin-feeding.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-checkin-pump-recorded.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-checkin-pump.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-checkin-supplement.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-frame2147240188.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-group2147240038.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-iconcheck2.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-image209.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-image6346526.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-image6346545.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-lineicon.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-lineicon1.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-lineicon2.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-notifications.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-nudge-close.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-p1airpurifier1.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-p1airpurifier2.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-profilepicture.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-rectangle400770381.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-rectangle400770382.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-rectangle400770529.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-reminder-cozie.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-reminder-device.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-reminder-pump-background.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-reminder-pump-icon.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-reminder-unchecked.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-scheduleicon.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-scheduleothers4.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-scheduleothers5.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/home-postpartum-union.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/pump-pain-location.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/v1/quick-lactation.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/quick-log.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/quick-sleep.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/reminder-figma-chat.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/reminder-figma-check.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/reminder-figma-chevron.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/reminder-figma-device.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/reminder-figma-record.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "assets/v1/source-serif-4-italic.woff2",
+    "prefix": "data:font/woff2;base64,"
+  },
+  {
+    "path": "assets/v1/source-serif-4.woff2",
+    "prefix": "data:font/woff2;base64,"
+  }
+]

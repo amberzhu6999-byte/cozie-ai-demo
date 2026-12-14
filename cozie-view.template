@@ -5,10 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f9f7f5">
   <title>Cozie AI</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="device-air2/cozie-status-bar.js"></script>
-  <script type="module" src="app.js"></script>
-  <script type="module" src="v1.js"></script>
+  {{cozie.css}}
 </head>
 <body>
   <main id="app" class="phone" aria-label="Cozie AI">
@@ -16,5 +13,7 @@
   </main>
   <div id="cozie-v1" hidden></div>
   <noscript>Enable JavaScript to open the Cozie AI prototype.</noscript>
+{{cozie-00.js}}
+{{font-license.txt}}
 </body>
 </html>

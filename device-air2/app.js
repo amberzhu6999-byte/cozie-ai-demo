@@ -43,13 +43,33 @@ let fitTimer = null;
 const fmt = n => String(n).padStart(2, '0');
 const time = n => `${fmt(Math.floor(n / 60))}:${fmt(n % 60)}`;
 
+const air2PresetDurations = {'Cozy Flow':'20:00', 'Milk Boost':'20:00', 'Power Pumping':'45:00'};
+
+function isAir2PresetProgram(s) {
+  return Object.hasOwn(air2PresetDurations, s.selectedProgram) && !s.reportRhythmStages &&
+    window.Air2PumpModels?.supportsAutoSwitch() === true;
+}
+
+function air2PresetDuration(name) {
+  const [minutes, seconds] = air2PresetDurations[name].split(':').map(Number);
+  return minutes * 60 + seconds;
+}
+
+function air2ProgramDuration(s) {
+  return Math.round(air2RhythmPlan(s).durations.reduce((sum, seconds) => sum + seconds, 0));
+}
+
+function air2ProgramPosition(s) {
+  return s.running ? clamp(s.timer - (s.programStartedAt || 0), 0, air2ProgramDuration(s)) : 0;
+}
+
 // Use the same phase durations for the progress bar and the estimated finish.
 function air2RhythmPlan(s) {
   const sequence = s.rhythmSequence?.length
     ? s.rhythmSequence : ['stimulation', 'expression', 'stimulation', 'expression'];
   const presets = {'Cozy Flow':'20:00', 'Milk Boost':'20:00', 'Power Pumping':'45:00'};
   const [minutes, seconds] = (presets[s.selectedProgram] || s.programTotal || '20:00').split(':').map(Number);
-  const total = minutes * 60 + seconds || 1200;
+  const total = isAir2PresetProgram(s) ? air2PresetDuration(s.selectedProgram) : minutes * 60 + seconds || 1200;
   const weights = sequence.length === 4 ? [2, 8, 2, 8] : sequence.map(() => 1);
   const sum = weights.reduce((a,b) => a+b, 0);
   const durations = s.rhythmDurations?.length === sequence.length
@@ -62,15 +82,18 @@ function air2RhythmPlan(s) {
 function air2ProgramTimeline(s) {
   const {sequence, durations, index: activeIndex} = air2RhythmPlan(s);
   if (s.selectedProgram) {
-    const total = Math.round(durations.reduce((a, b) => a + b, 0));
+    const total = air2ProgramDuration(s);
+    const position = air2ProgramPosition(s);
     const standard = sequence.join(',') === 'stimulation,expression,stimulation,expression' &&
-      durations.every((duration, i) => Math.abs(duration / total - [0.1, 0.4, 0.1, 0.4][i]) < 0.001);
-    // The supplied Figma artwork is exact for the default four-phase rhythm.
-    // Personal rhythms retain their own phase lengths and modes.
+      durations.every((duration, index) => Math.abs(duration / total - [0.1, 0.4, 0.1, 0.4][index]) < 0.001);
     const phases = standard ? '<img class="ri-phase-art" src="./assets/rhythm-scrub-phases.svg" alt="">' :
-      sequence.map((mode, i) => `<i class="ri-phase is-${['stimulation','expression','mixed','rest'].includes(mode) ? mode : 'rest'}" style="flex:${durations[i]}"></i>`).join('');
-    return `<div class="ri-scrub" role="slider" tabindex="${s.running ? 0 : -1}" aria-label="Rhythm progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${air2ProgramPosition(s)}" aria-disabled="${!s.running}">
-      <div class="ri-elapsed"><b>${time(air2ProgramPosition(s))}</b><span>/ ${time(total)}</span></div>
+      sequence.map((mode, index) => {
+        const phase = ['stimulation', 'expression', 'mixed', 'rest'].includes(mode) ? mode : 'rest';
+        return `<i class="ri-phase is-${phase}" style="flex:${durations[index]}"></i>`;
+      }).join('');
+    return `<div class="ri-scrub" role="slider" tabindex="${s.running ? 0 : -1}" aria-label="Rhythm progress"
+        aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${position}" aria-disabled="${!s.running}">
+      <div class="ri-elapsed"><b>${time(position)}</b><span>/ ${time(total)}</span></div>
       <div class="ri-timeline" aria-hidden="true"><div class="ri-upcoming">${phases}</div><div class="ri-played">${phases}</div></div>
       <i class="ri-origin" aria-hidden="true"></i><span class="ri-thumb" aria-hidden="true"><i></i></span>
       <output class="ri-readout" aria-hidden="true"><b></b><i></i><span></span></output>
@@ -84,16 +107,18 @@ function air2ProgramTimeline(s) {
   return `<div class="r49-boost__program" role="img" aria-label="Program timeline, phase ${activeIndex + 1} of ${sequence.length}">${segments}</div>`;
 }
 
-function air2ProgramPosition(s) {
-  const {durations, index} = air2RhythmPlan(s);
-  const inStage = s.running ? Math.max(0, (Number(s.timer) || 0) - (Number(s.rhythmStageStartedAt) || 0)) : 0;
-  return Math.round(durations.slice(0, index).reduce((a,b) => a+b, 0) + Math.min(durations[index], inStage));
+function air2ProgramStageAt(s, position) {
+  const {sequence, durations} = air2RhythmPlan(s);
+  let index = 0, start = 0;
+  while (index < durations.length - 1 && position >= start + durations[index]) {
+    start += durations[index++];
+  }
+  return {index, start, mode: sequence[index]};
 }
 
 function air2ProgramClock(s) {
-  const {durations} = air2RhythmPlan(s);
-  if (!s.running) return time(Math.round(durations.reduce((a,b) => a+b, 0)));
-  return time(air2ProgramPosition(s)) + ' / ' + time(Math.round(durations.reduce((a,b) => a+b, 0)));
+  const total = time(air2ProgramDuration(s));
+  return s.running ? time(air2ProgramPosition(s)) + ' / ' + total : total;
 }
 
 const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
@@ -174,7 +199,7 @@ function startFit() {
   state.modal = 'fit'; state.fitStep = 0; view(); clearTimeout(fitTimer);
   fitTimer = setTimeout(() => { state.fitStep = 1; view(); fitTimer = setTimeout(() => { state.fitStep = 2; view(); fitTimer = setTimeout(() => { state.modal = null; state.running = true; state.paused = false; view(); }, 700); }, 720); }, 700);
 }
-function applyProgram() { state.modal = null; state.page = 'control'; state.selectedProgram = 'Milk Boost'; state.mode = 'stimulation'; state.auto = true; state.timer = 0; state.running = true; state.paused = false; view(); }
+function applyProgram() { state.modal = null; state.page = 'control'; state.selectedProgram = 'Milk Boost'; state.programStartedAt = 0; state.mode = 'stimulation'; state.auto = true; state.timer = 0; state.running = true; state.paused = false; view(); }
 function holdFinish(button) { if (holdTimer) return; button.classList.add('holding'); holdTimer = setTimeout(() => { holdTimer = null; state.running = false; state.modal = 'log'; view(); }, 900); }
 function cancelHold() { if (!holdTimer) return; clearTimeout(holdTimer); holdTimer = null; const b = root.querySelector('.finish'); if (b) b.classList.remove('holding'); }
 
@@ -212,7 +237,7 @@ function advanceDemoClock() {
   const reset = state.timer !== demoClockValue;
   if (!state.running || reset) demoClockRemainder = 0;
   if (running && demoClockWasRunning && !reset) {
-    const showingNotice = state.page === 'control' && !!state.controlNotice && !['pumping-start','start-warning'].includes(state.controlNotice.kind);
+    const showingNotice = state.page === 'control' && !!state.controlNotice && !['pumping-start','start-warning','letdown'].includes(state.controlNotice.kind);
     const fast = state.auto && !state.selectedProgram && !showingNotice;
     const m5Manual = window.M5Control?.active() && !state.selectedProgram;
     const deviceRate = window.Air2PumpModels?.current().demoClockRate ?? (m5Manual ? 2 : 1);

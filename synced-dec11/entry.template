@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Cozie AI</title>
+<script>
+(() => {
+  const mode = new URLSearchParams(location.search).get('cozie');
+  const view = {{cozie}};
+  if (mode === 'sheet') {
+    document.write(view);
+    return;
+  }
+  if (mode === 'device-view') {
+    const url = new URL(location.href);
+    url.searchParams.delete('cozie');
+    url.hash = 'device';
+    history.replaceState(null, '', url);
+  }
+  document.documentElement.classList.toggle('prototype-show-device', location.hash === '#device');
+  document.documentElement.classList.add('prototype-tab-host');
+  const reportBridge = mode === 'report-demo' ? {{report}} : '';
+  document.write(view.replace('</body>', () => {{device}} + reportBridge + '</body>'));
+})();
+</script>
+<noscript>Enable JavaScript to open the Cozie AI prototype.</noscript>
+</html>

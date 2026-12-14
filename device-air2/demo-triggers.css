@@ -330,6 +330,17 @@
   font-size: 13px !important;
   line-height: 20px !important;
 }
+#demo .v4-control.air2-warm-notice:has(> .c36-letdown)::before {
+  background: radial-gradient(ellipse 80% 215px at 50% 0, #fff0cc, transparent),
+    linear-gradient(#fbeadb, transparent 240px) !important;
+}
+#demo .v4-control.has-c36-notice.air2-warm-notice > .c36-letdown {
+  top: 110px !important;
+  min-height: 20px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #demo .v4-control > .c36-letdown { animation: none !important; }
+}
 
 .air2-offline-exit {
   position: absolute;

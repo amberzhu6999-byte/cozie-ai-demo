@@ -1,45 +1,24 @@
-/* Figma Milk Boost / Scrub: 36px timeline, 56px thumb, 84px held thumb. */
-#demo .v4-control section.ri-program-card{position:relative!important;display:block!important;height:180px!important;min-height:180px!important;max-height:none!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:24px!important;background:#fff!important;isolation:isolate}
-#demo .v4-control section.ri-program-card::before{background:none!important}
-#demo .v4-control section.ri-program-card .r49-boost__header{top:20px!important}
-#demo .v4-control section.ri-program-card .v3-pro-mode-heading{position:absolute;z-index:2;left:20px;right:20px;top:12px;width:calc(100% - 40px)}
-#demo .v4-control section.ri-program-card :is(.r49-boost__timer,.v3-pro-clock){display:none!important}
-#demo .ri-scrub{position:relative;width:100%;height:180px;outline:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:ew-resize;--ri-x:38px;--ri-fill:0px;font-family:var(--font,Arial,sans-serif);font-variant-numeric:tabular-nums}
-#demo .ri-scrub[aria-disabled="true"]{cursor:default}
-#demo .ri-scrub:focus-visible{outline:2px solid #981337;outline-offset:3px;border-radius:24px}
-#demo .ri-elapsed{position:absolute;top:22px;left:0;right:0;display:flex;justify-content:center;gap:5px;line-height:18px;pointer-events:none}
-#demo .ri-elapsed b{font-size:13px;font-weight:600;color:#440c1d}
-#demo .ri-elapsed span{font-size:12px;color:#805762}
-#demo .ri-timeline{position:absolute;top:92px;left:20px;right:20px;height:36px;border-radius:18px;overflow:hidden;background:#ffffff78;box-shadow:inset 0 1px 2px #8d25440f}
-#demo :is(.ri-upcoming,.ri-played){position:absolute;inset:0;display:flex;gap:2px;overflow:hidden;border-radius:18px}
-#demo .ri-upcoming{opacity:.33}
-#demo .ri-played{clip-path:inset(0 calc(100% - var(--ri-fill)) 0 0)}
-#demo .ri-phase-art{display:block;width:330px;height:36px;max-width:none;flex:none}
-#demo .ri-phase{display:block;min-width:0;height:36px;background:#d9c6cb}
-#demo .ri-phase.is-stimulation{background:#851333}
-#demo .ri-phase.is-expression{background:#104a99}
-#demo .ri-phase.is-mixed{background:#d48a16}
-#demo .ri-origin{position:absolute;top:99px;left:var(--ri-origin);height:22px;width:3px;transform:translateX(-50%);border-radius:1.5px;background:#ffffffe0;box-shadow:0 0 2px #96345329;opacity:0;pointer-events:none}
-#demo .ri-thumb{position:absolute;left:var(--ri-x);top:82px;width:18px;height:56px;transform:translateX(-50%);border:1.1px solid white;border-radius:28px;background:linear-gradient(180deg,#ffffffa3 0%,#fff9fb33 20%,#ffffff21 52%,#ffffff45 80%,#fff9 100%);box-shadow:0 1px 3px #671b341f,0 5px 11px -2px #65142c29,inset 0 2px 4px #ffffffb8,inset 0 -2px 4px #861f4317;backdrop-filter:blur(1px);pointer-events:none;transition:width .16s,height .16s,top .16s}
-#demo .ri-thumb>i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:2px;height:34px;border:.45px solid #ffffffa6;border-radius:1px;background:#d61d3e;box-shadow:0 1px 2px #9a133417}
-#demo .ri-readout{position:absolute;top:44px;left:var(--ri-tip);display:flex;align-items:center;justify-content:center;gap:7px;width:var(--ri-size);height:24px;border:1px solid #fff;border-radius:99px;background:linear-gradient(180deg,#ffffff31,#ffffff21 39%,#ffebf017 82%,#ffffff28);box-shadow:0 0 1.6px #68102721,0 3px 7px -1px #8c244129,inset 0 -1px 2px #cf739424;backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .15s,top .15s;line-height:18px}
-#demo .ri-readout::after{content:'';position:absolute;top:19px;left:var(--ri-arrow);width:8px;height:8px;transform:translateX(-50%) rotate(45deg);border-radius:2.2px;background:#ffffffeb;z-index:-1}
-#demo .ri-readout b{font-size:13px;font-weight:600;color:#440c1d}
-#demo .ri-readout span{font-size:12px;font-weight:600;color:#981337;line-height:16px}
-#demo .ri-readout>i{width:1px;height:11px;background:#76122f30}
-#demo .ri-scrub:not(.has-change) .ri-readout :is(i,span){display:none}
-#demo .ri-scrub.is-held .ri-thumb{top:68px;width:27px;height:84px;border-width:1.65px;border-radius:42px;box-shadow:0 1px 3px #671b341f,0 7px 13px -2px #65142c38,inset 0 2px 4px #ffffffb8,inset 0 -2px 4px #861f4317}
-#demo .ri-scrub.is-held .ri-thumb>i{height:51px;width:3px;border-width:.675px;border-radius:1.5px}
-#demo .ri-scrub.is-held .ri-readout,#demo .ri-scrub.has-change .ri-origin{opacity:1}
-#demo .ri-scrub.is-high .ri-readout{top:14px}
-#demo .v4-control :is(.v4-actions,.m5-control-actions).ri-actions{display:flex!important;gap:8px!important;align-items:center!important;height:56px!important;overflow:visible!important}
+#demo .v4-control :is(.v4-actions,.m5-control-actions).ri-actions{display:flex!important;gap:12px!important;align-items:center!important;height:56px!important;overflow:visible!important}
 #demo .ri-actions button{border:0;font:inherit;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#demo .ri-actions .ri-stop{--hold:0;position:relative;display:flex;flex:1;align-items:center;justify-content:center;gap:8px;min-width:0;height:56px;padding:0 16px;overflow:hidden;border-radius:28px;background:#f0dde3;color:#90002e}
-#demo .ri-actions .ri-stop::after{content:'';position:absolute;inset:0;transform:scaleX(var(--hold));transform-origin:left;background:#90002e25;pointer-events:none}
-#demo .ri-actions .ri-stop>span{display:block;width:20px;height:20px;background:none;border-radius:0;color:#90002e}
-#demo .ri-stop b{font-size:16px;font-weight:600;line-height:22px}
-#demo .ri-actions .ri-pause{display:grid;place-items:center;flex:0 0 56px;width:56px;height:56px;padding:0;border-radius:50%;background:#f0dde3;color:#90002e;font-size:22px}
+#demo .ri-actions .ri-stop{--hold:0;position:relative;flex:0 0 48px;width:48px;height:48px;border-radius:50%;background:conic-gradient(#90002e calc(var(--hold)*360deg),#e9dce2 0);color:#90002e;display:grid;place-items:center}
+#demo .ri-stop span{display:grid;place-items:center;background:#eadfe3;border-radius:50%;width:40px;height:40px;font-size:19px}
+#demo .ri-actions .ri-slider{position:relative;flex:1;min-width:0;height:56px;border-radius:34px;background:#efdae2;color:#a66b82;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:25px}
+#demo .ri-rail{position:absolute;left:32px;right:32px;height:3px;background:#d2a3b5;border-radius:3px;pointer-events:none}
+#demo .ri-knob{position:absolute;left:calc(50% - 23px);top:5px;display:grid;place-items:center;width:46px;height:46px;border:3px solid #f8ebf0;border-radius:50%;background:#90002e;color:white;box-shadow:0 3px 7px #90002e22;pointer-events:none}
+#demo .ri-unavailable{opacity:.25}
+#demo .ri-continue{display:none;font-size:15px;color:#90002e;width:100%;text-align:center}
+#demo .ri-paused .ri-rail,#demo .ri-paused .ri-knob,#demo .ri-paused .ri-left,#demo .ri-paused .ri-right{display:none}
+#demo .ri-paused .ri-continue{display:block}
 #demo .ri-actions button:disabled{opacity:.45;cursor:default}
-#demo .ri-tip{position:absolute;bottom:72px;left:0;padding:10px 14px;border-radius:16px;background:#402732;color:white;text-align:center;font-size:13px;pointer-events:none}
+#demo .ri-tip{position:absolute;bottom:78px;left:60px;right:0;background:#402732;color:#fff;border-radius:16px;padding:13px 5px;text-align:center;font-size:13px;line-height:1.4;box-shadow:0 5px 18px #40273220;pointer-events:none}
+#demo .ri-tip:after{content:'';position:absolute;bottom:-6px;left:calc(50% - 6px);width:12px;height:12px;background:inherit;transform:rotate(45deg)}
 #demo .ri-tip[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){#demo .ri-thumb,#demo .ri-readout{transition:none}}
+#demo .ri-tip.ri-stop-tip{left:0;right:auto;bottom:72px;padding:10px 12px;white-space:nowrap}
+#demo .ri-stop-tip:after{left:18px}
+#demo .ri-guide{display:flex}
+#demo .ri-guide>span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+#demo .ri-guide>span+span{border-left:1px solid #715560}
+#demo .ri-guide i{display:flex;align-items:center;justify-content:center;gap:3px;height:25px;font-size:20px;font-style:normal}
+#demo .ri-guide img{width:23px;height:23px;filter:brightness(0) invert(1)}
+#demo .ri-guide b{font-size:12px;font-weight:600;white-space:nowrap}
+#demo .ri-guide small{font-size:10px;color:#e4d1d9;white-space:nowrap}

@@ -32,19 +32,40 @@
     return Math.min(30,value*(1+.025*Math.sin(x*.47)*Math.sin(x*.19))*(side==='r'?.98+.008*Math.sin(x/53):1));
   }
 
-  function advanceAutoFlow(s) {
+  function milkBetween(side, from, to) {
+    let amount = 0;
+    for (let step = Math.floor(from); step < to; step++) {
+      const fraction = Math.min(to, step + 1) - Math.max(from, step);
+      amount += (demoFlow[side][step] ?? .001) * fraction;
+    }
+    return amount;
+  }
+
+  function milkSinceLetdown(side, elapsed) {
+    const start = NATURAL_LETDOWNS[0][0];
+    const position = start + elapsed;
+    // Use the same ounces and ounces-per-minute values as Air 2's vessels.
+    return {
+      amount: milkBetween(side, start, position),
+      rate: milkBetween(side, position, position + 1) * 60
+    };
+  }
+
+  function advanceAutoFlow(s, scale = 1) {
     var from=s.demoLetdownSampleAt||0;
     var progress=s.demoFlowElapsed||0;
     var flow=s.demoBowlFlow||(s.demoBowlFlow={l:0,r:0});
     for (var t=from+1;t<=s.timer;t++) {
+      const next = progress + 1 / scale;
       for (var side of ['l','r']) {
         var key=side==='l'?'milkL':'milkR';
-        var added=s.stoppedSides?.[side] ? 0 : Math.min(CAP-s[key],demoFlow[side][progress]??.001);
+        const sample = milkBetween(side, progress, next);
+        var added=s.stoppedSides?.[side] ? 0 : Math.min(CAP-s[key],sample);
         added=Math.max(0,added);
         s[key]+=added;
         flow[side]=added*60;
       }
-      progress++;
+      progress = next;
       window.Air2Report?.sample(s,true,t);
       if(s.milkL>=CAP && s.milkR>=CAP)break;
     }
@@ -92,6 +113,7 @@
     s.milkR = 0;
     if (s.auto || s.selectedProgram) s.mode = 'stimulation';
     s.letdownPhase = 'baseline';
+    if (s.selectedProgram) s.programStartedAt = s.timer;
     s.deepExpressionStartedAt = null;
     s.endingPending = false;
     s.stoppedSides = {l:false,r:false};
@@ -102,13 +124,6 @@
     window.Air2Report?.start(s);
     showTimedControlNotice(s, 'pumping-start', 'I’m right here with you.');
     if (window.air2DemoRun) window.air2DemoRun = {prompted:false,autoMoved:false,finishing:false,lastMilkTick:0};
-  }
-  function nextPhase(s) {
-    var plan=air2RhythmPlan(s);
-    if (plan.index >= plan.sequence.length - 1) return;
-    s.rhythmIndex=plan.index+1;
-    s.rhythmStageStartedAt=s.timer;
-    s.mode=plan.sequence[s.rhythmIndex];
   }
   function resetBasePlan(s){ s.mode='stimulation'; s.selectedProgram=null; s.reportRhythmStages=null; s.rhythmIndex=0; s.rhythmSequence=['stimulation','expression','stimulation','expression']; s.letdownPhase='baseline'; s.letdownEventAt=null; s.letdownStableSince=null; s.noMilkSince=null; s.letdownSuggestionShown=false; s.manualEndSuggestionShown=false; s.flowRate=BASE_FLOW; s.flowKind='low'; }
   function captureSession(s){ var total,id,existing,record; if(s.microLeakDuringSession) s.air2SessionSummaryKind='minor-leak'; else if(!s.air2SessionSummaryKind) s.air2SessionSummaryKind='stable'; s.hasLogged=true; s.lastSessionL=Number(s.milkL)||0; s.lastSessionR=Number(s.milkR)||0; total=Math.round((s.lastSessionL+s.lastSessionR)*100)/100; s.lastSessionTotal=total; if(!Array.isArray(s.air2SessionHistory)) s.air2SessionHistory=[]; id=s.air2ActiveSessionId||('session-'+Date.now()); record={id:id,left:s.lastSessionL,right:s.lastSessionR,total:total,model:window.Air2PumpModels.current().name}; existing=s.air2SessionHistory.find?s.air2SessionHistory.find(function(item){return item.id===id;}):null; if(existing){ existing.left=record.left; existing.right=record.right; existing.total=record.total; } else { record.recordedAt=Date.now(); s.air2SessionHistory.push(record); } s.air2ActiveSessionId=id; }
@@ -133,7 +148,7 @@
     if (stopped.l && stopped.r) finishWhenFull(s);
   }
   function flowNow(s) {
-    if(!s || !detectsLetdown(s))return BASE_FLOW;
+    if(!s || (!detectsLetdown(s) && !isAir2PresetProgram(s)))return BASE_FLOW;
     return Math.max(s.demoBowlFlow?.l||0,s.demoBowlFlow?.r||0)*28.3495/60;
   }
   function isDeepExpression(s) {
@@ -153,6 +168,7 @@
     s.mode='expression';
     if (s.demoLetdownRound === 1) s.deepExpressionStartedAt = s.timer;
     window.Air2Report?.letdown(s);
+    showTimedControlNotice(s, 'letdown', 'Let-down detected. Switched to Expression mode.');
     return true;
   }
   function finishLetdown(s) {
@@ -161,12 +177,26 @@
     s.deepExpressionStartedAt=null;
     s.mode='stimulation';
     window.Air2Report?.endLetdown(s,'detected');
+    showTimedControlNotice(s, 'letdown', 'Let-down has ended. Switched to Stimulation mode.');
     return true;
   }
   function physics(){ var s=st(), now=Date.now(); if(!s||!s.running||s.paused||s.endingPending) return;
     var autoLetdown = detectsLetdown(s);
+    const presetProgram = isAir2PresetProgram(s);
     s.stoppedSides=s.stoppedSides||{l:false,r:false};
-    if(autoLetdown){
+    if (s.selectedProgram) {
+      const position = air2ProgramPosition(s);
+      const {index, start, mode} = air2ProgramStageAt(s, position);
+      if (index !== s.rhythmIndex) {
+        s.rhythmIndex = index;
+        s.mode = mode;
+        s.rhythmStageStartedAt = s.timer - (position - start);
+        window.Air2Report?.applyRhythmStage(s);
+      }
+    }
+    if (presetProgram) {
+      advanceAutoFlow(s, air2ProgramDuration(s) / 1200);
+    } else if (autoLetdown) {
       advanceAutoFlow(s);
       var round=s.demoLetdownRound||0;
       var elapsedInDemo=s.demoFlowElapsed;
@@ -185,16 +215,9 @@
     var flow=flowNow(s);
     s.flowRate=Math.round(flow*1000)/1000;
     s.flowKind=flow<=0?'none':(flow<.003*28.3495?'low':(flow<.005*28.3495?'medium':'high'));
-    var plan = s.selectedProgram && !window.Air2PumpModels.supportsAutoSwitch() ? air2RhythmPlan(s) : null;
-    var savedStages = s.selectedProgram && s.reportRhythmStages;
-    var stageSeconds = savedStages?.[s.rhythmIndex]?.seconds || plan?.durations[plan.index];
-    if (stageSeconds && s.timer - s.rhythmStageStartedAt >= stageSeconds) {
-      if (s.rhythmIndex === (savedStages?.length || plan.sequence.length) - 1) {
-        settle(s);
-        return;
-      }
-      nextPhase(s);
-      window.Air2Report?.applyRhythmStage(s);
+    if (s.selectedProgram && air2ProgramPosition(s) >= air2ProgramDuration(s)) {
+      s.paused = true;
+      return;
     }
     ['l','r'].forEach(function(side){
       var key=side==='l'?'milkL':'milkR';
@@ -208,6 +231,21 @@
   }
   function fitOk(){ var s=st(); if(!s) return false; if(s.modal==='fit'){ clearFit(); s.fitAdjust=false; s.fitStage=3; paint(); fitTimers.push(setTimeout(function(){s.fitStage=4;paint();},650)); fitTimers.push(setTimeout(function(){s.fitStage=5;paint();},1300)); fitTimers.push(setTimeout(function(){s.fitStage=6;paint();},1900)); fitTimers.push(setTimeout(function(){beginSession(s);paint();},2500)); return true; } if(s.paused&&(s.severeLeak||s.leakAdjusting)){ s.severeLeak=false; s.leakAdjusting=false; s.leakSide=null; s.paused=false; s.air2LastPhysicsAt=Date.now(); s.controlNotice=null; paint(); setTimeout(function(){ var c=st(); if(!c) return; c.controlNotice={kind:'leak',phase:'recovered',text:'Suction pressure normal',id:Date.now()}; paint(); },160); setTimeout(function(){ var c=st(); if(c&&c.controlNotice&&c.controlNotice.kind==='leak'&&c.controlNotice.phase==='recovered'){ c.controlNotice={kind:'leak',phase:'closing-recovered',text:'Suction pressure normal',id:c.controlNotice.id}; paint(); } },2960); setTimeout(function(){ var c=st(); if(c&&c.controlNotice&&c.controlNotice.kind==='leak'){ c.controlNotice=null; paint(); } },3320); return true; } return false; }
   function trigger(id) {
+    if (id === 'air1-after-pump') return window.CozieAir1AfterPump?.openDemo() === true;
+    window.CozieAir1AfterPump?.close();
+    if (id === 'air1-first-pump') return window.CozieAir1FirstPump?.open() === true;
+    if (id === 'air1-comfort') return window.CozieAir1FirstPump?.open({comfort:true}) === true;
+    if (id === 'air1-pain') return window.CozieAir1FirstPump?.open({pain:true}) === true;
+    if (id === 'air1-pumping-home') return window.CozieAir1FirstPump?.openHomeDemo() === true;
+    if (id === 'air1-exit' && window.CozieAir1FirstPump?.close()) return true;
+    if (id.startsWith('air1-')) window.CozieAir1FirstPump?.close({restoreRoute:false});
+    if (id === 'air1-welcome') return window.CozieAir1Welcome?.open() === true;
+    if (id === 'air1-pairing') return window.CozieAir1Pairing?.open() === true;
+    if (id === 'air1-before-pump') return window.CozieAir1BeforePump?.open() === true;
+    if (id === 'air1-partial') return window.CozieAir1Pairing?.simulate('partial') === true;
+    if (id === 'air1-bluetooth') return window.CozieAir1Pairing?.simulate('bluetooth') === true;
+    if (id === 'air1-missing') return window.CozieAir1Pairing?.simulate('missing') === true;
+    if (id === 'air1-exit') return window.CozieAir1Pairing?.close() || window.CozieAir1Welcome?.close() === true;
     if (id === 'device-discovery') {
       window.dispatchEvent(new Event('device-assistant-show-discovery'));
       return true;
@@ -290,6 +328,18 @@
     }
     host.className='demo-trigger-root';
     html='<button class="demo-trigger-toggle" type="button" aria-expanded="false"><span>Triggers</span></button><section class="demo-trigger-panel" role="dialog"><header class="demo-trigger-head"><div><h2 class="demo-trigger-title">Event Triggers</h2></div><button class="demo-trigger-close" type="button">×</button></header><div class="demo-trigger-content">';
+    if (window.CozieAir1Welcome) html+='<section class="demo-trigger-group" data-trigger-group="air1"><h3>Air 1</h3><div class="demo-trigger-grid"><button class="demo-trigger-action" type="button" data-demo-trigger="air1-welcome"><b>01 欢迎问答</b></button>'
+      + '<button class="demo-trigger-action" type="button" data-demo-trigger="air1-pairing"><b>02 主页和连接设备</b></button>'
+      + '<button class="demo-trigger-action" type="button" data-demo-trigger="air1-before-pump"><b>03 吸奶前教学</b></button>'
+      + '<button class="demo-trigger-action" type="button" data-demo-trigger="air1-first-pump"><b>04 首次吸奶</b></button>'
+      + '<button class="demo-trigger-action" type="button" data-demo-trigger="air1-comfort"><b>05 力度太强与反复调档</b></button>'
+      + '<button class="demo-trigger-action" type="button" data-demo-trigger="air1-pain"><b>06 吸奶中疼痛排查</b></button>'
+      + '<button class="demo-trigger-action" type="button" data-demo-trigger="air1-pumping-home"><b>07 吸奶中途回到主页</b></button>'
+      + '<button class="demo-trigger-action" type="button" data-demo-trigger="air1-after-pump"><b>09 吸完教学和结算</b></button>'
+      + '<button class="demo-trigger-action" type="button" data-air1-connection-branch data-demo-trigger="air1-partial"><b>只连上一侧</b></button>'
+      + '<button class="demo-trigger-action" type="button" data-air1-connection-branch data-demo-trigger="air1-bluetooth"><b>蓝牙不可用</b></button>'
+      + '<button class="demo-trigger-action" type="button" data-air1-connection-branch data-demo-trigger="air1-missing"><b>未找到设备</b></button>'
+      + '<button class="demo-trigger-action" type="button" data-demo-trigger="air1-exit"><b>退出 Air 1 演示</b></button></div></section>';
     html+=group('设备连接','connection');
     html+='<section class="demo-trigger-group"><h3>Guide</h3><div class="demo-trigger-grid"><button class="demo-trigger-action" type="button" data-demo-guide><b>Pump control guide</b></button><button class="demo-trigger-action" type="button" data-demo-device-assistant><b>设备助手</b></button></div></section>';
     html+=group('Cozie AI','cozie','<button class="demo-trigger-action" type="button" data-demo-chat-motion><b>Packing checklist animation</b></button>');
@@ -317,6 +367,6 @@
     });
     host.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-demo-trigger]'); if(!b) return; e.preventDefault(); if(trigger(b.getAttribute('data-demo-trigger'))) open(false);});
   }
-  function boot(){ install(); wrapLogged(); wrapView(); mount(); window.Air2DemoTriggers={version:60,trigger:trigger,isDeepExpression:isDeepExpression,list:function(){return triggers;}}; }
+  function boot(){ install(); wrapLogged(); wrapView(); mount(); window.Air2DemoTriggers={version:60,trigger:trigger,isDeepExpression:isDeepExpression,milkSinceLetdown,list:function(){return triggers;}}; }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot(); setTimeout(boot,700); setTimeout(boot,1800);
 }());

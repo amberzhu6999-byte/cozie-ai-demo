@@ -1,6 +1,6 @@
 function pumpControlNotice() {
   const notice = state.controlNotice;
-  if (notice?.kind === 'pumping-start') return state.running && !state.modal ? notice : null;
+  if (notice?.kind === 'pumping-start' || notice?.kind === 'letdown') return state.running && !state.modal ? notice : null;
   if (notice?.kind === 'start-warning') return !state.modal ? notice : null;
   return notice?.kind === 'guide-skip' || notice?.kind === 'start-blocked' ? notice : null;
 }
@@ -49,7 +49,8 @@ function animatePumpStartPopupReturn(previous, header) {
 }
 
 function pumpControlHeader() {
-  const notice = pumpControlNotice();
+  const activeNotice = pumpControlNotice();
+  const notice = activeNotice?.kind === 'letdown' ? null : activeNotice;
   const startWarning = notice?.kind === 'start-warning';
   const guideNotice = notice?.kind === 'guide-skip';
   const pumpingStart = notice?.kind === 'pumping-start';

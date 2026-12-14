@@ -3,6 +3,13 @@ function clampPumpLevel(value, max) {
   return Math.max(0, Math.min(max, Math.round(Number(value) || 0)));
 }
 
+const pumpBothLevelLimit = 3;
+const pumpBothDragStep = 18;
+
+function pumpBothDragDelta(distance) {
+  return Math.sign(distance) * Math.min(pumpBothLevelLimit, Math.floor(Math.abs(distance) / pumpBothDragStep));
+}
+
 function pumpLevelPosition(value, max) {
   const fraction = (max - value) / max;
   return max === 9 ? `calc(.75px + (100% - 1.5px) * ${fraction})` : Math.round(fraction * 134) + 'px';
@@ -13,7 +20,7 @@ v4Track = function (side, value, max = 15) {
   const ticks = Array.from({length: max + 1}, (_, index) =>
     index >= max - value ? '<i class="level-tick-active"></i>' : '<i></i>'
   ).join('');
-  return `<section class="v4-level c12-level c12-${max}"><label>${label}</label>
+  return `<section class="v4-level c12-level c12-${max}"><label>${label}${isAir2PresetProgram(state) ? ' Level' : ''}</label>
     <div class="v4-track" data-v4-drag="level" data-side="${side}" tabindex="0" role="slider"
       aria-label="${label} level" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${value}">
       <span class="ticks" aria-hidden="true">${ticks}</span>
@@ -22,14 +29,31 @@ v4Track = function (side, value, max = 15) {
 };
 
 function air2SpeedCard() {
+  if (isAir2PresetProgram(state)) {
+    state.air2ManualSpeed ??= state.speed;
+    state.speed = state.air2PresetSpeed ?? 5;
+    return `<section class="v4-speed air2-speed-card air2-preset-speed">
+      <h2>Speed</h2><div class="air2-speed-options" role="group" aria-label="Pumping speed">${[1, 2, 3, 4, 5].map(speed =>
+        `<button type="button" data-v4="speed" data-speed="${speed}" aria-pressed="${state.speed === speed}">${speed}</button>`
+      ).join('')}</div>
+    </section>`;
+  }
+  if (!state.selectedProgram && state.air2ManualSpeed != null && window.Air2PumpModels?.supportsAutoSwitch()) {
+    state.speed = state.air2ManualSpeed;
+    state.air2ManualSpeed = null;
+  }
   state.speed = Math.min(3, Math.max(1, Math.round(Number(state.speed) || 3)));
+  return air2ManualSpeedCard(state.speed);
+}
+
+function air2ManualSpeedCard(selected, guided = false) {
   var speeds = ['Slow', 'Regular', 'Fast'];
   return `<section class="v4-speed air2-speed-card">
     <h2><img src="./assets/pdcp-speed-heading.svg" alt="">Speed</h2>
     <div class="air2-speed-options" role="group" aria-label="Pumping speed">
       ${speeds.map(function (label, index) {
         var speed = index + 1;
-        return `<button type="button" data-v4="speed" data-speed="${speed}" aria-pressed="${state.speed === speed}">
+      return `<button type="button" ${guided ? `data-fp-speed="${speed}"` : 'data-v4="speed"'} data-speed="${speed}" aria-pressed="${selected === speed}">
           <span class="air2-speed-icon"><img src="./assets/pdcp-speed-${label.toLowerCase()}.svg" alt=""></span>
           <span class="air2-speed-label">${label}</span>
         </button>`;

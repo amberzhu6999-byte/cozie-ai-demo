@@ -1,5 +1,7 @@
 # Cozie AI HTML 原型
 
+2026-12-14 已同步指定来源网站。当前源码维护说明见 [synced-dec11/README.md](synced-dec11/README.md)，构建命令仍为 `node build-offline.mjs`，统一入口仍为 `index.html`。
+
 在当前目录运行：
 
 ```sh
