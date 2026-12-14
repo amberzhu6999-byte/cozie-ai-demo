@@ -1298,5 +1298,45 @@
   {
     "path": "assets/v1/source-serif-4.woff2",
     "prefix": "data:font/woff2;base64,"
+  },
+  {
+    "path": "assets/air1-cozie-discovery.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "assets/air1-cozie-encouragement.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "device-air2/assets/before-pumping/motor-01.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "device-air2/assets/before-pumping/motor-02.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "device-air2/assets/before-pumping/assembly-01.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "device-air2/assets/before-pumping/precautions-icon.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "device-air2/assets/before-pumping/close-icon.svg",
+    "prefix": "data:image/svg+xml;base64,"
+  },
+  {
+    "path": "device-air2/assets/after-pumping/removal-02.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "device-air2/assets/after-pumping/transfer-01.png",
+    "prefix": "data:image/png;base64,"
+  },
+  {
+    "path": "device-air2/assets/after-pumping/transfer-03.png",
+    "prefix": "data:image/png;base64,"
   }
 ]

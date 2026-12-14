@@ -1840,3 +1840,66 @@ body:not(:has(.cozie-sheet-layer[data-pump-pain-trigger])) > .demo-trigger-root 
   .air1-after-pump-sheet { animation: none; }
 }
 
+
+/* Outer page uses only draft 1332:11626 (记录完成) and panel 1332:11891.
+   Both tutorials share the same sheet and Cozie caption layout. */
+.air1-pre-use-precautions .air1-before-pump-scrim { background:#00000080; backdrop-filter:none; animation:air1-precautions-dim 300ms ease-out; }
+.air1-pre-use-precautions .air1-before-pump-sheet { display:block; padding:0 0 38px; height:480px; min-height:0; max-height:calc(100% - 48px); border-radius:38px 38px 0 0; background:#f9f7f5; box-shadow:none; animation:air1-precautions-enter 360ms cubic-bezier(.2,.75,.22,1); }
+.air1-record-panel { position:relative; height:100%; min-height:0; padding:14px 16px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:12px; overflow:auto; background:#fff; border-radius:24px; box-shadow:0 4px 24px #0000000a; font-family:"Aeonik Soft Pro","Avenir Next",sans-serif; }
+.air1-record-close { position:absolute; top:12px; right:18px; display:grid; place-items:center; width:24px; height:24px; padding:0; background:none; border:0; border-radius:50%; }
+.air1-record-close img { width:24px; height:24px; }
+/* Card styling: Before Pumping / Air 1 (147:3028), without a card close control. */
+.air1-precaution-card { position:relative; width:100%; max-width:361px; aspect-ratio:397/280; flex:none; margin:0 auto; min-width:0; background:#fff; border-radius:22px; box-shadow:0 6px 9px #2e0a1714; touch-action:pan-y; }
+.air1-precaution-card-heading { position:absolute; top:5.5%; left:4.4321%; right:4.4321%; height:24px; display:flex; align-items:center; gap:9px; }
+.air1-precaution-topic-number { display:grid; place-items:center; flex:none; width:28px; height:24px; border-radius:9px; background:#f9e9ed; color:#871f42; font-size:12.5px; line-height:16px; font-weight:600; }
+.air1-precaution-card-heading h3 { margin:0; color:#321823; font-size:17px; line-height:22px; font-weight:600; }
+.air1-record-copy { position:absolute; top:12.8571%; left:4.4321%; right:4.4321%; margin:0; white-space:normal; color:#71636b; font-size:13px; line-height:18px; font-weight:400; letter-spacing:0; }
+.air1-record-media { position:absolute; inset:15% 1.8% 0; display:flex; align-items:center; overflow:hidden; border-radius:12px; }
+/* Center the visible diagram, excluding the original caption at the bottom of each PNG. */
+.air1-record-media img {
+  display:block; width:100%; height:auto; pointer-events:none; user-select:none;
+  clip-path:inset(0 0 calc(100% - var(--art-end)) 0);
+  transform:translateY(calc((100% - var(--art-end)) / 2));
+}
+.air1-cozie-tip {
+  width:min(100%, 318px); height:68px; flex:none; align-self:center;
+  display:flex; align-items:center; color:#39222c; touch-action:pan-y;
+}
+.air1-cozie-tip img {
+  flex:none; width:76px; height:auto; margin:0 -5px 6px -10px; object-fit:contain; pointer-events:none;
+}
+.air1-cozie-tip p {
+  position:relative; flex:1; margin:0; padding:8px 12px; border-radius:14px;
+  background:#fcf1f4; font-size:13px; font-weight:500; line-height:17px; text-align:left; text-wrap:balance;
+}
+.air1-cozie-tip p::before {
+  content:""; position:absolute; left:-5px; top:calc(50% - 6px); width:12px; height:12px;
+  background:inherit; border-radius:2px; transform:rotate(45deg);
+}
+.air1-cozie-stream strong { color:#c41938; font-weight:600; }
+@media (prefers-reduced-motion:no-preference) {
+  .air1-cozie-stream span { animation:air1-cozie-letter 85ms ease-out calc(220ms + var(--letter) * 29ms) backwards; }
+}
+@keyframes air1-cozie-letter { from { opacity:0; } to { opacity:1; } }
+.air1-record-panel > .air1-precaution-card { width:397.1px; max-width:calc(100% / .75); zoom:.75; }
+.air1-record-pagination { position:relative; top:5px; display:flex; align-items:center; justify-content:center; flex:none; gap:4px; height:24px; margin:0 0 -8px; }
+.air1-record-pagination button { display:grid; place-items:center; width:20px; height:24px; padding:0; border:0; background:none; border-radius:12px; }
+.air1-record-pagination span { width:4px; height:4px; border-radius:50%; background:#3e001033; }
+.air1-record-pagination [aria-current="page"] span { background:#3e0010; }
+.air1-record-step { width:100%; min-height:40px; margin:0; color:#9f969b; font-size:14px; line-height:20px; font-weight:400; letter-spacing:.28px; }
+.air1-record-start { flex:none; min-height:40px; height:40px; box-sizing:border-box; padding:8px 16px; margin:0 20px; width:auto; background:#770523; color:#fff; font-size:16px; line-height:24px; }
+.air1-pre-use-precautions button:focus-visible { outline:2px solid #871f42; outline-offset:3px; }
+.air1-precaution-card.is-next { animation:air1-precaution-next 220ms ease-out; }
+.air1-precaution-card.is-previous { animation:air1-precaution-previous 220ms ease-out; }
+@keyframes air1-precautions-enter { from { transform:translateY(100%); } to { transform:translateY(0); } }
+@keyframes air1-precautions-dim { from { opacity:0; } to { opacity:1; } }
+@keyframes air1-precaution-next { from { transform:translateX(20px); opacity:.4; } to { transform:translateX(0); opacity:1; } }
+@keyframes air1-precaution-previous { from { transform:translateX(-20px); opacity:.4; } to { transform:translateX(0); opacity:1; } }
+@media(prefers-reduced-motion:reduce) { .air1-pre-use-precautions .air1-before-pump-sheet,.air1-pre-use-precautions .air1-before-pump-scrim,.air1-pre-use-precautions .air1-precaution-card { animation:none; } }
+
+/* After-pump teaching reuses the current 480 px pre-use card component.
+   The existing six illustrations/captions and report handoff are retained. */
+.air1-after-record-caption { position:absolute; top:87%; left:16px; right:16px; display:flex; flex-direction:column; justify-content:flex-start; gap:2px; color:#321823; font-size:14px; line-height:18px; font-weight:500; text-align:center; }
+.air1-after-record-caption p { margin:0; white-space:pre-line; }
+.air1-after-record-caption small { color:#d71920; font-size:13px; line-height:16px; }
+.air1-after-record-caption.is-columns { display:grid; grid-template-columns:1fr 1fr; gap:12px; }

@@ -6293,37 +6293,36 @@ v1Render();
   });
 })();
 
+function air1PrecautionMedia(phase, card) {
+  const picture = assetUrls[`device-air2/assets/${phase}-pumping/${card.image}`];
+  return `<div class="air1-record-media" style="--art-end:${card.artEnd}%">
+      <img src="${picture}" alt="${card.alt}" width="1296" height="864" draggable="false">
+    </div>`;
+}
+
+// Reveal the caption in place so that line breaks stay fixed while Cozie speaks.
+function air1PrecautionTip(phase, card) {
+  const mascot = phase === 'before' ? 'discovery' : 'encouragement';
+  const rabbit = assetUrls[`assets/air1-cozie-${mascot}.png`];
+  const warning = card.warning ? ' ' + card.warning : '';
+  let index = 0;
+  const stream = text => Array.from(text, letter =>
+    letter === ' ' ? ' ' : `<span style="--letter:${index++}">${letter}</span>`
+  ).join('');
+  return `<div class="air1-cozie-tip" aria-live="polite">
+      <img src="${rabbit}" alt="" draggable="false" width="1280" height="1280">
+      <p><span class="sr-only">${card.caption}${warning}</span><span class="air1-cozie-stream" aria-hidden="true">${stream(card.caption)}${warning ? `<strong>${stream(warning)}</strong>` : ''}</span></p>
+    </div>`;
+}
+
 (() => {
+  // Air 1: Motor care 01 and 02, then Sizing and assembly 01.
   const chapters = [
-    {title:'Keep the motor dry', cards:[
-      {copy:['Keep both vents dry.'], alt:'Front and back views showing the air inlet and air outlet.'},
-      {copy:['Wipe with a\ndamp cloth.', "Don't rinse it\nunder the tap."], alt:'A cloth is shown with a check mark and a running tap with a cross.'}
-    ]},
-    {title:'Clean before first use', cards:[
-      {copy:['Wash 5 parts. Keep the motor dry.\nDo the same after each use.'], alt:'The five washable parts are the flange, diaphragm, cup, lid and valve. The motor is marked separately.'},
-      {copy:['Take it apart in four steps.'], alt:'Pull off the flange, lift out the diaphragm, separate the lid and cup, and pull the valve off the lid.'},
-      {copy:['Hand-wash in warm, soapy water.'], alt:'A hand rinses a pump part over a container of soapy water.'},
-      {copy:["Keep plastic off the pot's sides."], note:'They can melt.', alt:'Pump parts sit in water away from the sides of a pot.'},
-      {copy:['Air-dry fully before putting it together.'], alt:'The dismantled parts are laid out on a clean surface.'}
-    ]},
-    {title:'Assemble and fit', cards:[
-      {copy:['Dry the diaphragm\nand flange.', 'Keep water off\nthe air inlet.'], alt:'A dry flange and diaphragm are shown next to a panel highlighting water at the air inlet.'},
-      {copy:['Press each part firmly into place.'], alt:'The illustrations show parts aligning and being pressed into the pump.'},
-      {copy:['Measure, then pick your flange size.'], alt:'The illustrated size chart pairs nipple measurements of 11–13, 13–15, 15–17, 17–20 and 20–23 mm with flange sizes of 15, 17, 19, 21 and 24 mm. Sizes 15 to 21 use an insert.'},
-      {copy:['Wear a nursing bra or a snug-fitting bra.'], alt:'Drawings show a drop-down nursing bra cup and a close-fitting bra.'},
-      {copy:['Center your nipple in the flange.'], alt:'A cutaway and a positioning illustration show the nipple aligned in the center of the flange.'},
-      {copy:['Tuck the pump into your bra cup.'], alt:'The arrow shows the pump sliding into a bra cup.'}
-    ]},
-    {title:'Use the pump buttons', cards:[
-      {copy:['Hold Power 2 seconds to turn on or off.'], alt:'A finger holds the Power button, labelled 2S.'},
-      {copy:['Press Power to pause or resume.'], alt:'The Power button on the pump is highlighted.'},
-      {copy:['Press – or + to change the level.'], alt:'The minus and plus buttons on the pump are highlighted.'},
-      {copy:['Press Mode to switch modes.'], alt:'The Mode button on the pump is highlighted.'}
-    ]}
+    {image:'motor-01.png', artEnd:79, title:'Keep Both Vents Dry', alt:'The air inlet on the front and the air outlet on the back are circled.', caption:'Water in either vent can burn out the motor and prevent the pump from starting.'},
+    {image:'motor-02.png', artEnd:75, title:'Wipe the Motor Clean', alt:'A cloth is marked correct and a running faucet is crossed out.', caption:'Wipe the motor clean, but', warning:'never wash it with water.'},
+    {image:'assembly-01.png', artEnd:75, title:'Check the Diaphragm & Flange', alt:'A dry diaphragm is marked correct and one containing water is crossed out.', caption:'Dry the inside of the diaphragm completely before assembly and use.'}
   ];
-  let nextIndex = 0;
-  const cards = chapters.flatMap((chapter, chapterIndex) =>
-    chapter.cards.map(({copy,alt,note}, cardIndex) => ({chapterIndex,cardIndex,copy,alt,note,index:nextIndex++})));
+  const cards = chapters.map((chapter,index) => ({chapterIndex:index,index}));
   const back = '<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="m11 3-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const cross = '<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
   let overlay, sheet, position = 0, entryFocus, swipe;
@@ -6342,9 +6341,9 @@ v1Render();
   function mount(shell) {
     entryFocus = document.activeElement;
     overlay = document.createElement('div');
-    overlay.className = 'air1-before-pump-overlay';
+    overlay.className = 'air1-before-pump-overlay air1-pre-use-precautions';
     overlay.innerHTML = `<div class="air1-before-pump-scrim" data-air1-tutorial-action="close" aria-hidden="true"></div>
-      <section class="air1-before-pump-sheet" role="dialog" aria-modal="true" aria-labelledby="air1-before-pump-title" tabindex="-1"></section>
+      <section class="air1-before-pump-sheet" role="dialog" aria-modal="true" aria-label="Before-Pumping Precautions" tabindex="-1"></section>
       <span class="air1-before-pump-indicator" aria-hidden="true"></span>`;
     sheet = overlay.querySelector('.air1-before-pump-sheet');
     overlay.addEventListener('click',handleClick);
@@ -6376,40 +6375,25 @@ v1Render();
   }
 
   function show(index,focusSelector) {
+    const previous = position;
     position = Math.min(Math.max(0,index),cards.length-1);
-    const card = cards[position];
-    const chapter = chapters[card.chapterIndex];
+    const chapter = chapters[position];
     const last = position === cards.length-1;
-    sheet.dataset.nodeId = `1980:${12883+position}`;
+    sheet.dataset.nodeId = '1332:11626';
     sheet.dataset.beforePumpCard = String(position+1);
-    sheet.dataset.beforePumpChapter = String(card.chapterIndex+1);
-    sheet.innerHTML = `<div class="air1-before-pump-handle" aria-hidden="true"></div>
-      <header class="air1-before-pump-header">
-        ${position ? `<button class="air1-before-pump-round is-back" type="button" data-air1-tutorial-action="back" aria-label="Previous card">${back}</button>` : ''}
-        <h2 id="air1-before-pump-title">Before you pump</h2>
-        <div class="air1-before-pump-chapters" aria-label="Tutorial chapters">
-          ${chapters.map(({title},i) => `<button type="button" aria-label="${title}"
-            data-air1-tutorial-chapter="${i}" ${i === card.chapterIndex ? 'aria-current="step"' : ''}
-            class="${i <= card.chapterIndex ? 'is-reached' : ''}"><span aria-hidden="true"></span></button>`).join('')}
-        </div>
-        <button class="air1-before-pump-round is-close" type="button" data-air1-tutorial-action="close" aria-label="Close before you pump">${cross}</button>
-      </header>
-      <div class="air1-before-pump-hero">
-        <span class="air1-before-pump-rabbit" style="--air1-before-pump-rabbit:${position*6.25}%" aria-hidden="true"></span>
-        <h3>${chapter.title}</h3>
-      </div>
-      <figure class="air1-before-pump-card" aria-live="polite">
-        <img class="air1-before-pump-art" src="${assetUrls[`assets/air1-before-pump-diagram-${String(position+1).padStart(2,'0')}.webp`]}" alt="${card.alt}" width="700" height="462" draggable="false">
-        <figcaption class="air1-before-pump-caption ${card.copy.length > 1 ? 'is-columns' : ''}">
-          ${card.copy.map(copy=>`<p>${copy}</p>`).join('')}
-          ${card.note ? `<small>${card.note}</small>` : ''}
-        </figcaption>
-      </figure>
-      <div class="air1-before-pump-dots" aria-label="Cards in ${chapter.title}">
-        ${chapter.cards.map((_,i)=>`<button type="button" data-air1-tutorial-card="${i}"
-          aria-label="Card ${i+1} of ${chapter.cards.length}" ${i === card.cardIndex ? 'aria-current="page"' : ''}><span aria-hidden="true"></span></button>`).join('')}
-      </div>
-      <button type="button" class="air1-welcome-primary air1-before-pump-next" data-air1-tutorial-action="${last ? 'start' : 'next'}">${last ? 'Start pumping' : 'Next'}</button>`;
+    sheet.dataset.beforePumpChapter = String(position+1);
+    sheet.innerHTML = `<div class="air1-record-panel">
+      <button class="air1-record-close" type="button" data-air1-tutorial-action="close" aria-label="Close precautions"><img src="${assetUrls['device-air2/assets/before-pumping/close-icon.svg']}" alt="" width="24" height="24"></button>
+      ${air1PrecautionTip('before',chapter)}
+      <article class="air1-precaution-card ${position > previous ? 'is-next' : position < previous ? 'is-previous' : ''}" aria-labelledby="air1-precaution-title" aria-live="polite">
+        <header class="air1-precaution-card-heading"><span class="air1-precaution-topic-number">${String(position+1).padStart(2,'0')}</span><h3 id="air1-precaution-title">${chapter.title}</h3></header>
+        ${air1PrecautionMedia('before',chapter)}
+      </article>
+      <nav class="air1-record-pagination" aria-label="Precaution cards">
+        ${chapters.map(({title},i)=>`<button type="button" data-air1-tutorial-chapter="${i}" aria-label="${i+1} of ${chapters.length}: ${title}" aria-current="${i === position ? 'page' : 'false'}"><span aria-hidden="true"></span></button>`).join('')}
+      </nav>
+      ${last ? '<button type="button" class="air1-welcome-primary air1-record-start" data-air1-tutorial-action="start">Start pumping</button>' : ''}
+    </div>`;
     if (focusSelector) (sheet.querySelector(focusSelector) || sheet).focus({preventScroll:true});
   }
 
@@ -6427,9 +6411,6 @@ v1Render();
     if (chapter !== undefined) {
       const first = cards.find(item => item.chapterIndex === Number(chapter));
       return show(first.index,`[data-air1-tutorial-chapter="${chapter}"]`);
-    }
-    if (card !== undefined) {
-      return show(position-cards[position].cardIndex+Number(card),`[data-air1-tutorial-card="${card}"]`);
     }
   }
 
@@ -6453,7 +6434,7 @@ v1Render();
   }
 
   function startSwipe(event) {
-    if (!event.isPrimary || event.button !== 0 || !event.target.closest('.air1-before-pump-card')) return;
+    if (!event.isPrimary || event.button !== 0 || !event.target.closest('.air1-precaution-card, .air1-cozie-tip')) return;
     swipe = {id:event.pointerId,x:event.clientX,y:event.clientY};
     sheet.setPointerCapture(event.pointerId);
   }
@@ -6587,16 +6568,11 @@ v1Render();
 })();
 
 (() => {
-  const chapters = ['Take the pump off', 'Pour the milk'];
   const cards = [
-    {copy:['Slide a finger under the flange edge.'], alt:'A hand slides a finger under the rim of the flange.'},
-    {copy:['Lean forward and lift the pump away.'], alt:'An arrow shows the pump moving away from the body.'},
-    {copy:['Keep the flange facing up.'], alt:'An upward arrow shows the flange facing the ceiling.'},
-    {copy:['Take the cup off before pouring.'], note:'Milk inside can stop the motor.', alt:'The milk cup is separated from the pump motor.'},
-    {copy:['Open the silicone spout seal.'], alt:'A hand lifts the silicone seal away from the spout.'},
-    {copy:['Curved side\ndown. Pour slowly.', 'Curved side\nup can spill.'], alt:'Milk pours into a bottle with the curved side down. With the curved side up, milk drips outside the bottle.'}
+    {image:'removal-02.png', artEnd:82, title:'Remove the Pump', alt:'The pump is lifted away from the breast.', caption:'Lean forward slightly and lift the pump away.'},
+    {image:'transfer-01.png', artEnd:68, title:'Remove the Motor', alt:'The motor and milk cup are separated.', caption:'Remove the motor before pouring', warning:'to avoid motor burnout.'},
+    {image:'transfer-03.png', artEnd:68, title:'Transfer Milk', alt:'Correct and incorrect milk pouring positions.', caption:'Pour with the curved side down to avoid wasting milk.'}
   ];
-  const slug = 'assets/air1-after-pump-';
   const backIcon = '<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="m11 3-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const closeIcon = '<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
   let overlay, dialog, position, pumpingReport, swipe;
@@ -6622,7 +6598,7 @@ v1Render();
     const phone = document.querySelector('#air2-phone-shell');
     if (!phone || location.hash !== '#device') return false;
     overlay = document.createElement('div');
-    overlay.className = 'air1-before-pump-overlay air1-after-pump-overlay';
+    overlay.className = 'air1-before-pump-overlay air1-after-pump-overlay air1-pre-use-precautions';
     overlay.innerHTML = `<div class="air1-before-pump-scrim" aria-hidden="true"></div>
       <section role="dialog" aria-modal="true" tabindex="-1"></section>
       <span class="air1-before-pump-indicator" aria-hidden="true"></span>`;
@@ -6652,39 +6628,26 @@ v1Render();
   }
 
   function showCard(index, focusSelector) {
+    const previous = position;
     position = index;
     const card = cards[index];
-    const chapter = Math.floor(index/3);
-    const current = index%3;
     const last = index === cards.length-1;
     dialog.className = 'air1-before-pump-sheet air1-after-pump-sheet';
     dialog.dataset.afterPumpCard = String(index+1);
     dialog.dataset.nodeId = `1980:${12930+index}`;
-    dialog.setAttribute('aria-labelledby','air1-after-pump-title');
-    dialog.innerHTML = `<div class="air1-before-pump-handle" aria-hidden="true"></div>
-      <header class="air1-before-pump-header">
-        ${index ? `<button class="air1-before-pump-round is-back" type="button" data-after-pump-action="back" aria-label="Previous card">${backIcon}</button>` : ''}
-        <h2 id="air1-after-pump-title">After you pump</h2>
-        <div class="air1-before-pump-chapters" aria-label="Tutorial chapters">
-          ${chapters.map((title,i)=>`<button type="button" aria-label="${title}" data-after-pump-chapter="${i}" ${i === chapter ? 'aria-current="step"' : ''}
-            class="${i <= chapter ? 'is-reached' : ''}"><span aria-hidden="true"></span></button>`).join('')}
-        </div>
-        <button class="air1-before-pump-round is-close" type="button" data-after-pump-action="dismiss" aria-label="Close After you pump">${closeIcon}</button>
-      </header>
-      <div class="air1-before-pump-hero">
-        <span class="air1-after-pump-rabbit" style="--ap-rabbit:${index*20}%" aria-hidden="true"></span>
-        <h3>${chapters[chapter]}</h3>
-      </div>
-      <figure class="air1-before-pump-card" aria-live="polite">
-        <img class="air1-before-pump-art" src="${assetUrls[slug+'diagram-'+(index+1)+'.webp']}" alt="${card.alt}" width="700" height="462" draggable="false">
-        <figcaption class="air1-before-pump-caption${card.copy.length>1 ? ' is-columns' : ''}">
-          ${card.copy.map(copy=>`<p>${copy}</p>`).join('')}${card.note ? `<small>${card.note}</small>` : ''}
-        </figcaption>
+    dialog.setAttribute('aria-label','After-Pumping Precautions');
+    dialog.innerHTML = `<div class="air1-record-panel">
+      <button class="air1-record-close" type="button" data-after-pump-action="dismiss" aria-label="Close After-Pumping Precautions"><img src="${assetUrls['device-air2/assets/before-pumping/close-icon.svg']}" alt="" width="24" height="24"></button>
+      ${air1PrecautionTip('after',card)}
+      <figure class="air1-precaution-card ${index > previous ? 'is-next' : index < previous ? 'is-previous' : ''}" aria-labelledby="air1-after-pump-card-title" aria-live="polite">
+        <header class="air1-precaution-card-heading"><span class="air1-precaution-topic-number">${String(index+1).padStart(2,'0')}</span><h3 id="air1-after-pump-card-title">${card.title}</h3></header>
+        ${air1PrecautionMedia('after',card)}
       </figure>
-      <div class="air1-before-pump-dots" aria-label="Cards in ${chapters[chapter]}">
-        ${Array.from({length:3},(_,i)=>`<button type="button" data-after-pump-card-index="${chapter*3+i}" aria-label="Card ${i+1} of 3" ${i===current ? 'aria-current="page"' : ''}><span aria-hidden="true"></span></button>`).join('')}
-      </div>
-      <button type="button" class="air1-welcome-primary air1-before-pump-next" data-after-pump-action="next">${last ? 'Done' : 'Next'}</button>`;
+      <nav class="air1-record-pagination" aria-label="After pumping cards">
+        ${cards.map((_,i)=>`<button type="button" data-after-pump-card-index="${i}" aria-label="Card ${i+1} of ${cards.length}" aria-current="${i === index ? 'page' : 'false'}"><span aria-hidden="true"></span></button>`).join('')}
+      </nav>
+      ${last ? '<button type="button" class="air1-welcome-primary air1-record-start" data-after-pump-action="next">Done</button>' : ''}
+    </div>`;
     if (focusSelector) (dialog.querySelector(focusSelector) || dialog).focus({preventScroll:true});
   }
 
@@ -6695,7 +6658,7 @@ v1Render();
     if (action === 'dismiss') return openReport();
     if (action === 'next') return position === cards.length-1 ? openReport() : showCard(position+1,'.air1-before-pump-next');
     if (action === 'back') return showCard(position-1,'[data-after-pump-action="back"]');
-    if (chapter !== undefined) return showCard(Number(chapter)*3,`[data-after-pump-chapter="${chapter}"]`);
+    if (chapter !== undefined) return showCard(Number(chapter),`[data-after-pump-chapter="${chapter}"]`);
     if (card !== undefined) showCard(Number(card),`[data-after-pump-card-index="${card}"]`);
   }
 
@@ -6727,7 +6690,7 @@ v1Render();
   }
 
   function startSwipe(event) {
-    if (!event.isPrimary || event.button !== 0 || !event.target.closest('figure')) return;
+    if (!event.isPrimary || event.button !== 0 || !event.target.closest('.air1-precaution-card, .air1-cozie-tip')) return;
     swipe = {id:event.pointerId,x:event.clientX,y:event.clientY};
     dialog.setPointerCapture(event.pointerId);
   }
